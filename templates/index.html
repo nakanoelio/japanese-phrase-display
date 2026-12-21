@@ -130,7 +130,7 @@
     }
 
     .phrase-kana {
-      font-size: 28px;
+      font-size: 46px;
       line-height: 1.35;
       font-weight: normal;
       color: #ffffff;
@@ -139,7 +139,7 @@
     }
 
     .phrase-romaji {
-      font-size: 24px;
+      font-size: 0px;
       line-height: 1.35;
       font-style: italic;
       color: #dddddd;
@@ -148,7 +148,7 @@
     }
 
     .phrase-pt {
-      font-size: 26px;
+      font-size: 46px;
       line-height: 1.35;
       font-weight: normal;
       color: #ffffff;
@@ -171,19 +171,19 @@
         padding: 20px 20px 140px 20px;
       }
       .phrase-jp {
-        font-size: 32px;
+        font-size: 36px;
         margin-bottom: 14px;
       }
       .phrase-kana {
-        font-size: 32px;
+        font-size: 36px;
         margin-bottom: 14px;
       }
       .phrase-romaji {
-        font-size: 32px;
+        font-size: 0px;
         margin-bottom: 14px;
       }
       .phrase-pt {
-        font-size: 20px;
+        font-size: 36px;
       }
       .phrase-note {
         font-size: 15px;
@@ -207,9 +207,10 @@
     <div class="content">
       <div id="jp" class="phrase-jp">{{ jp }}</div>
       <div id="kana" class="phrase-kana">{{ kana }}</div>
-      <!-- <div id="romaji" class="phrase-romaji"{% if not romaji %} style="display: none;"{% endif %}>{{ romaji }}</div> -->
+      
       <div id="pt" class="phrase-pt">{{ pt }}</div>
       <div id="note" class="phrase-note"{% if not note %} style="display: none;"{% endif %}>{{ note }}</div>
+      <div id="romaji" class="phrase-romaji"{% if not romaji %} style="display: none;"{% endif %}>{{ romaji }}</div>
     </div>
   </div>
 
@@ -281,6 +282,9 @@
       }
 
       function setOptionalText(el, value) {
+        if (!el) {
+          return;
+        }
         var text = value || "";
         setText(el, text);
         el.style.display = text ? "" : "none";
