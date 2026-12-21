@@ -175,11 +175,11 @@
         margin-bottom: 14px;
       }
       .phrase-kana {
-        font-size: 21px;
-        margin-bottom: 12px;
+        font-size: 32px;
+        margin-bottom: 14px;
       }
       .phrase-romaji {
-        font-size: 19px;
+        font-size: 32px;
         margin-bottom: 14px;
       }
       .phrase-pt {
@@ -207,7 +207,7 @@
     <div class="content">
       <div id="jp" class="phrase-jp">{{ jp }}</div>
       <div id="kana" class="phrase-kana">{{ kana }}</div>
-      <div id="romaji" class="phrase-romaji"{% if not romaji %} style="display: none;"{% endif %}>{{ romaji }}</div>
+      <!-- <div id="romaji" class="phrase-romaji"{% if not romaji %} style="display: none;"{% endif %}>{{ romaji }}</div> -->
       <div id="pt" class="phrase-pt">{{ pt }}</div>
       <div id="note" class="phrase-note"{% if not note %} style="display: none;"{% endif %}>{{ note }}</div>
     </div>
