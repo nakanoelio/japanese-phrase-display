@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Japanese">
+  <title>Japanese Phrases</title>
+  <noscript>
+    <meta http-equiv="refresh" content="{{ remaining_seconds }};url=/next">
+  </noscript>
+  <style type="text/css">
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrapper {
+      display: table;
+      width: 100%;
+      height: 100%;
+    }
+
+    .controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #000000;
+      border-top: 1px solid #333333;
+      padding: 16px 24px 18px 24px;
+      text-align: center;
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      height: 4px;
+      background-color: #222222;
+    }
+
+    .progress-fill {
+      height: 4px;
+      width: 100%;
+      background-color: #ffffff;
+    }
+
+    .timer-row {
+      margin: 0 0 12px 0;
+      font-size: 20px;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .timer-label {
+      color: #cccccc;
+      margin-right: 6px;
+    }
+
+    .timer {
+      display: inline-block;
+      min-width: 58px;
+      font-weight: bold;
+      color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      text-align: left;
+    }
+
+    .btn {
+      display: inline-block;
+      min-width: 160px;
+      padding: 14px 24px;
+      margin: 0 12px;
+      background-color: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 6px;
+      -webkit-border-radius: 6px;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-appearance: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn:active {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .btn-disabled {
+      color: #666666;
+      border-color: #555555;
+      cursor: default;
+    }
+
+    .btn-disabled:active {
+      background-color: #000000;
+      color: #666666;
+    }
+
+    .content {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      padding: 24px 36px 150px 36px;
+    }
+
+    .phrase-jp {
+      font-size: 46px;
+      line-height: 1.3;
+      font-weight: bold;
+      color: #ffffff;
+      margin: 0 0 20px 0;
+      word-wrap: break-word;
+    }
+
+    .phrase-kana {
+      font-size: 28px;
+      line-height: 1.35;
+      font-weight: normal;
+      color: #ffffff;
+      margin: 0 0 16px 0;
+      word-wrap: break-word;
+    }
+
+    .phrase-romaji {
+      font-size: 24px;
+      line-height: 1.35;
+      font-style: italic;
+      color: #dddddd;
+      margin: 0 0 20px 0;
+      word-wrap: break-word;
+    }
+
+    .phrase-pt {
+      font-size: 26px;
+      line-height: 1.35;
+      font-weight: normal;
+      color: #ffffff;
+      margin: 0;
+      word-wrap: break-word;
+    }
+
+    .phrase-note {
+      max-width: 820px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #b0b0b0;
+      margin: 16px auto 0 auto;
+      word-wrap: break-word;
+    }
+
+    /* Smaller screens (phones / portrait tablets) */
+    @media screen and (max-width: 780px) {
+      .content {
+        padding: 20px 20px 140px 20px;
+      }
+      .phrase-jp {
+        font-size: 32px;
+        margin-bottom: 14px;
+      }
+      .phrase-kana {
+        font-size: 21px;
+        margin-bottom: 12px;
+      }
+      .phrase-romaji {
+        font-size: 19px;
+        margin-bottom: 14px;
+      }
+      .phrase-pt {
+        font-size: 20px;
+      }
+      .phrase-note {
+        font-size: 15px;
+        margin-top: 12px;
+      }
+      .timer-row {
+        font-size: 17px;
+        margin-bottom: 10px;
+      }
+      .btn {
+        min-width: 115px;
+        padding: 12px 14px;
+        margin: 0 6px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="content">
+      <div id="jp" class="phrase-jp">{{ jp }}</div>
+      <div id="kana" class="phrase-kana">{{ kana }}</div>
+      <div id="romaji" class="phrase-romaji"{% if not romaji %} style="display: none;"{% endif %}>{{ romaji }}</div>
+      <div id="pt" class="phrase-pt">{{ pt }}</div>
+      <div id="note" class="phrase-note"{% if not note %} style="display: none;"{% endif %}>{{ note }}</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill" style="width: {{ (remaining_seconds / display_seconds * 100) | round(2) }}%;"></div>
+    </div>
+    <div class="timer-row">
+      <span class="timer-label">Next in</span>
+      <span id="timer" class="timer">{{ '%d:%02d' % (remaining_seconds // 60, remaining_seconds % 60) }}</span>
+    </div>
+    <div>
+      <a id="btn-prev" href="/prev" class="btn{% if not can_prev %} btn-disabled{% endif %}">&larr; Previous</a>
+      <a id="btn-next" href="/next" class="btn">Next &rarr;</a>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    (function () {
+      var jpEl = document.getElementById("jp");
+      var kanaEl = document.getElementById("kana");
+      var romajiEl = document.getElementById("romaji");
+      var ptEl = document.getElementById("pt");
+      var noteEl = document.getElementById("note");
+      var prevBtn = document.getElementById("btn-prev");
+      var nextBtn = document.getElementById("btn-next");
+      var timerEl = document.getElementById("timer");
+      var progressFillEl = document.getElementById("progress-fill");
+
+      var canPrev = {{ 'true' if can_prev else 'false' }};
+      var displaySeconds = {{ display_seconds }};
+      var remainingSeconds = {{ remaining_seconds }};
+      var targetTime = new Date().getTime() + (remainingSeconds * 1000);
+      var currentVersion = {{ version }};
+      var busy = false;
+      var syncCounter = 0;
+
+      function setText(el, value) {
+        if (typeof el.textContent !== "undefined") {
+          el.textContent = value;
+        } else {
+          el.innerText = value;
+        }
+      }
+
+      function formatTime(totalSeconds) {
+        var s = totalSeconds < 0 ? 0 : totalSeconds;
+        var mins = Math.floor(s / 60);
+        var secs = s % 60;
+        return mins + ":" + (secs < 10 ? "0" : "") + secs;
+      }
+
+      function updatePrevButton() {
+        prevBtn.className = canPrev ? "btn" : "btn btn-disabled";
+      }
+
+      function updateTimerDisplay(secsLeft) {
+        var clamped = secsLeft < 0 ? 0 : secsLeft;
+        var pct = displaySeconds > 0 ? (clamped / displaySeconds) * 100 : 0;
+        if (pct < 0) {
+          pct = 0;
+        } else if (pct > 100) {
+          pct = 100;
+        }
+        setText(timerEl, formatTime(clamped));
+        if (progressFillEl) {
+          progressFillEl.style.width = pct.toFixed(2) + "%";
+        }
+      }
+
+      function setOptionalText(el, value) {
+        var text = value || "";
+        setText(el, text);
+        el.style.display = text ? "" : "none";
+      }
+
+      function applyState(data) {
+        setText(jpEl, data.jp);
+        setText(kanaEl, data.kana);
+        setOptionalText(romajiEl, data.romaji);
+        setText(ptEl, data.pt);
+        setOptionalText(noteEl, data.note);
+        canPrev = !!data.can_prev;
+        updatePrevButton();
+        displaySeconds = data.display_seconds || displaySeconds;
+        remainingSeconds = data.remaining_seconds || displaySeconds;
+        targetTime = new Date().getTime() + (remainingSeconds * 1000);
+        currentVersion = data.version;
+        updateTimerDisplay(remainingSeconds);
+      }
+
+      function requestState(apiUrl, fallbackUrl) {
+        if (busy) {
+          return;
+        }
+        var xhr;
+        try {
+          xhr = new XMLHttpRequest();
+        } catch (e) {
+          if (fallbackUrl) {
+            window.location.href = fallbackUrl;
+          }
+          return;
+        }
+
+        busy = true;
+        var sep = apiUrl.indexOf("?") === -1 ? "?" : "&";
+        xhr.open("GET", apiUrl + sep + "_=" + new Date().getTime(), true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) {
+            return;
+          }
+          busy = false;
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              applyState(data);
+              return;
+            } catch (err) {
+              // Fall through to full page navigation if JSON parse fails
+            }
+          }
+          if (fallbackUrl) {
+            window.location.href = fallbackUrl;
+          }
+        };
+        xhr.send(null);
+      }
+
+      function tick() {
+        var now = new Date().getTime();
+        var secsLeft = Math.ceil((targetTime - now) / 1000);
+
+        if (secsLeft <= 0) {
+          updateTimerDisplay(0);
+          requestState("/api/current", "/next");
+          return;
+        }
+
+        updateTimerDisplay(secsLeft);
+
+        // Periodically sync with server so multiple devices or edits stay updated
+        syncCounter += 1;
+        if (syncCounter >= 15) {
+          syncCounter = 0;
+          if (!busy) {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "/api/current?_=" + now, true);
+            xhr.onreadystatechange = function () {
+              if (xhr.readyState === 4 && xhr.status >= 200 && xhr.status < 300) {
+                try {
+                  var data = JSON.parse(xhr.responseText);
+                  if (data.version !== currentVersion) {
+                    applyState(data);
+                  } else {
+                    targetTime = new Date().getTime() + (data.remaining_seconds * 1000);
+                  }
+                } catch (err) {
+                  // Ignore background sync errors
+                }
+              }
+            };
+            xhr.send(null);
+          }
+        }
+      }
+
+      prevBtn.onclick = function () {
+        if (!canPrev) {
+          return false;
+        }
+        requestState("/api/prev", "/prev");
+        return false;
+      };
+
+      nextBtn.onclick = function () {
+        requestState("/api/next", "/next");
+        return false;
+      };
+
+      updateTimerDisplay(remainingSeconds);
+      updatePrevButton();
+      window.setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>

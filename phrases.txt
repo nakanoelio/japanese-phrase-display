@@ -1,0 +1,37 @@
+# One entry per line, separated by | (pipe):
+#   Japanese | Katakana / Hiragana | Romaji | Portuguese | Usage note (optional)
+#
+# Lines starting with # and blank lines are ignored.
+# Save this file as UTF-8. Changes are reloaded automatically.
+
+あいにく、担当者はただいま席を外しております。 | あいにく、たんとうしゃはただいませきをはずしております。 | Ainiku, tantōsha wa tadaima seki o hazushite orimasu. | Infelizmente, o responsável não está em sua mesa neste momento. | Usada ao telefone ou na recepção de uma empresa quando a pessoa procurada saiu, está em reunião ou não pode atender.
+折り返しご連絡いただけますでしょうか。 | おりかえしごれんらくいただけますでしょうか。 | Orikaeshi go-renraku itadakemasu deshō ka? | O(a) senhor(a) poderia entrar em contato de volta? | Pedido educado, comum em ligações e e-mails de trabalho, para pedir que a outra pessoa retorne o contato.
+ご用件を伺ってもよろしいでしょうか。 | ごようけんをうかがってもよろしいでしょうか。 | Go-yōken o ukagattemo yoroshii deshō ka? | Posso saber do que se trata? | Frase de recepcionista ou de quem atende o telefone para perguntar, com educação, o motivo da ligação ou da visita.
+店内でお召し上がりですか、お持ち帰りですか。 | てんないでおめしあがりですか、おもちかえりですか。 | Tennai de o-meshiagari desu ka, o-mochikaeri desu ka? | Vai consumir no local ou é para viagem? | Pergunta típica no caixa de cafés, lanchonetes e redes de fast food.
+こちら、温めていただけますか。 | こちら、あたためていただけますか。 | Kochira, atatamete itadakemasu ka? | Pode esquentar isto, por favor? | Pedido comum em lojas de conveniência ao comprar bentō ou comida pronta.
+この電車は各駅停車ですか。 | このでんしゃはかくえきていしゃですか。 | Kono densha wa kakueki teisha desu ka? | Este trem para em todas as estações? | Útil na plataforma para confirmar se o trem é local, e não rápido ou expresso.
+次の信号を右に曲がってください。 | つぎのしんごうをみぎにまがってください。 | Tsugi no shingō o migi ni magatte kudasai. | Vire à direita no próximo semáforo. | Instrução comum de direção, dita por alguém na rua, por um taxista ou por um GPS.
+締め切りまでにご提出をお願いいたします。 | しめきりまでにごていしゅつをおねがいいたします。 | Shimekiri made ni go-teishutsu o onegai itashimasu. | Por favor, entregue até o prazo. | Pedido formal no trabalho, na escola ou em repartições para pedir a entrega de documentos dentro do prazo.
+ご無沙汰しております。お変わりありませんか。 | ごぶさたしております。おかわりありませんか。 | Go-busata shite orimasu. O-kawari arimasen ka? | Faz tempo que não nos falamos. Tudo bem com você? | Cumprimento educado ao reencontrar alguém ou ao escrever depois de um tempo sem contato.
+急な変更で恐縮ですが、日程を調整していただけますか。 | きゅうなへんこうできょうしゅくですが、にっていをちょうせいしていただけますか。 | Kyū na henkō de kyōshuku desu ga, nittei o chōsei shite itadakemasu ka? | Desculpe pela mudança repentina, mas poderia ajustar a data? | Usada no trabalho ou em compromissos quando é preciso remarcar e se pede desculpas de antemão.
+恐れ入りますが、少々お時間をいただけますか。 | おそれいりますが、しょうしょうおじかんをいただけますか。 | Osore irimasu ga, shōshō ojikan o itadakemasu ka. | Desculpe incomodar, o senhor poderia me conceder um momento? | Abertura muito educada para pedir atenção ou um pouco do tempo de alguém, comum no trabalho e com desconhecidos.
+あいにく、本日は満席でございます。 | あいにく、ほんじつはまんせきでございます。 | Ainiku, honjitsu wa manseki de gozaimasu. | Infelizmente, hoje estamos lotados. | O funcionário de um restaurante ou estabelecimento avisa, de forma muito formal, que não há lugar.
+領収書は必要ですか。 | りょうしゅうしょはひつようですか。 | Ryōshūsho wa hitsuyō desu ka. | O senhor precisa de recibo? | Pergunta comum no caixa, quando o recibo formal é para reembolso ou despesa.
+袋はご利用になりますか。 | ふくろはごりようになりますか。 | Fukuro wa goriyō ni narimasu ka. | Vai querer sacola? | Pergunta educada do caixa da loja, porque as sacolas costumam ser cobradas.
+お釣りをお確かめください。 | おつりをおたしかめください。 | Otsuri o otashikame kudasai. | Por favor, confira o seu troco. | O atendente diz isso ao entregar o troco.
+乗り換えは何番線ですか。 | のりかえはなんばんせんですか。 | Norikae wa nanbansen desu ka. | Em qual plataforma é a baldeação? | Pergunta útil na estação, para achar o trem da conexão.
+終電に間に合うかどうか心配です。 | しゅうでんにまにあうかどうかしんぱいです。 | Shūden ni maniau ka dō ka shinpai desu. | Estou preocupado se vou conseguir pegar o último trem. | 〜かどうか significa "se... ou não". Frase do dia a dia, em tom neutro.
+念のため、予約の時間を確認させてください。 | ねんのため、よやくのじかんをかくにんさせてください。 | Nen no tame, yoyaku no jikan o kakunin sasete kudasai. | Só para garantir, deixe-me confirmar o horário da reserva. | 念のため é "por precaução". 〜させてください pede permissão de forma educada.
+お手数をおかけしてすみません。 | おてすうをおかけしてすみません。 | Otesū o okake shite sumimasen. | Desculpe pelo trabalho que estou dando. | Usada ao pedir um favor ou depois que alguém fez algo por você.
+またのご来店をお待ちしております。 | またのごらいてんをおまちしております。 | Mata no goraiten o omachi shite orimasu. | Esperamos a sua próxima visita. | Despedida formal de loja, restaurante ou atendente.
+
+日本語 | にほんご | Nihongo | Japonês
+おはようございます | おはようございます | Ohayō gozaimasu | Bom dia
+ありがとうございます | ありがとうございます | Arigatō gozaimasu | Muito obrigado(a)
+コーヒーを飲みます | コーヒーをのみます | Kōhī o nomimasu | Eu bebo café
+すみません | すみません | Sumimasen | Com licença / Desculpe
+こんにちは | こんにちは | Konnichiwa | Olá / Boa tarde
+おやすみなさい | おやすみなさい | Oyasumi nasai | Boa noite
+水を一杯ください | みずをいっぱいください | Mizu o ippai kudasai | Um copo de água, por favor
+今日はいい天気ですね | きょうはいいてんきですね | Kyō wa ii tenki desu ne | Hoje o tempo está bom, né?
+はじめまして | はじめまして | Hajimemashite | Muito prazer
