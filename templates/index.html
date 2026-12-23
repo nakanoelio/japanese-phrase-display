@@ -224,7 +224,7 @@
     </div>
     <div>
       <a id="btn-prev" href="/prev" class="btn{% if not can_prev %} btn-disabled{% endif %}">&larr; Anterior</a>
-      <button id="btn-pause" class="btn" type="button">Pause</button>
+      <button id="btn-pause" class="btn" type="button">Pausar</button>
       <a id="btn-next" href="/next" class="btn">Próximo &rarr;</a>
     </div>
   </div>
@@ -249,7 +249,7 @@
     var currentVersion = {{ version }};
     var busy = false;
     var syncCounter = 0;
-    var isPaused = false;
+    var isPaused = true;
     var pausedRemaining = remainingSeconds;
 
     function setText(el, value) {
@@ -394,6 +394,7 @@
 
     updateTimerDisplay(remainingSeconds);
     updatePrevButton();
+    if (pauseBtn) pauseBtn.textContent = "Continuar"
     setInterval(tick, 1000);
   })();
   </script>
