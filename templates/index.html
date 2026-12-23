@@ -298,9 +298,9 @@
       remainingSeconds = data.remaining_seconds || displaySeconds;
       targetTime = Date.now() + (remainingSeconds * 1000);
       currentVersion = data.version;
-      isPaused = false;
+      isPaused = true;
       pausedRemaining = remainingSeconds;
-      if (pauseBtn) pauseBtn.textContent = "Pause";
+      if (pauseBtn) pauseBtn.textContent = "Continuar";
       updateTimerDisplay(remainingSeconds);
     }
 
@@ -389,12 +389,20 @@
     }
 
     if (pauseBtn) {
-      pauseBtn.onclick = togglePause;
-    }
+      // Resume
+      isPaused = false;
+      targetTime = Date.now() + (pausedRemaining * 1000);
+      if (pauseBtn) pauseBtn.textContent = "Pausar";
+    } else {
+      // Pause
+      isPaused = true;
+      pausedRemaining = Math.max(0, Math.ceil((targetTime - Date.now()) / 1000));
+      if (pauseBtn) pauseBtn.textContent = "Continuar";
+}
 
     updateTimerDisplay(remainingSeconds);
     updatePrevButton();
-    if (pauseBtn) pauseBtn.textContent = "Continuar"
+    if (pauseBtn) pauseBtn.textContent = "Continuar";
     setInterval(tick, 1000);
   })();
   </script>
