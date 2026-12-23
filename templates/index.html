@@ -224,216 +224,178 @@
     </div>
     <div>
       <a id="btn-prev" href="/prev" class="btn{% if not can_prev %} btn-disabled{% endif %}">&larr; Anterior</a>
-      <a id="btn-pause" href="#" class="btn">Pausar</a>
+      <button id="btn-pause" class="btn" type="button">Pause</button>
       <a id="btn-next" href="/next" class="btn">Próximo &rarr;</a>
     </div>
   </div>
 
   <script type="text/javascript">
-    (function () {
-      var jpEl = document.getElementById("jp");
-      var kanaEl = document.getElementById("kana");
-      var romajiEl = document.getElementById("romaji");
-      var ptEl = document.getElementById("pt");
-      var noteEl = document.getElementById("note");
-      var prevBtn = document.getElementById("btn-prev");
-      var nextBtn = document.getElementById("btn-next");
-      var timerEl = document.getElementById("timer");
-      var progressFillEl = document.getElementById("progress-fill");
+  (function () {
+    var jpEl = document.getElementById("jp");
+    var kanaEl = document.getElementById("kana");
+    var romajiEl = document.getElementById("romaji");
+    var ptEl = document.getElementById("pt");
+    var noteEl = document.getElementById("note");
+    var prevBtn = document.getElementById("btn-prev");
+    var nextBtn = document.getElementById("btn-next");
+    var pauseBtn = document.getElementById("btn-pause");
+    var timerEl = document.getElementById("timer");
+    var progressFillEl = document.getElementById("progress-fill");
 
-      var canPrev = {{ 'true' if can_prev else 'false' }};
-      var displaySeconds = {{ display_seconds }};
-      var remainingSeconds = {{ remaining_seconds }};
-      var targetTime = new Date().getTime() + (remainingSeconds * 1000);
-      var currentVersion = {{ version }};
-      var busy = false;
-      var syncCounter = 0;
+    var canPrev = {{ 'true' if can_prev else 'false' }};
+    var displaySeconds = {{ display_seconds }};
+    var remainingSeconds = {{ remaining_seconds }};
+    var targetTime = Date.now() + (remainingSeconds * 1000);
+    var currentVersion = {{ version }};
+    var busy = false;
+    var syncCounter = 0;
+    var isPaused = false;
+    var pausedRemaining = remainingSeconds;
 
-      var pauseBtn = document.getElementById("btn-pause");
-      var isPaused = false;
-      var pausedRemaining = remainingSecond;
-      
-   
-      function setText(el, value) {
-        if (typeof el.textContent !== "undefined") {
-          el.textContent = value;
-        } else {
-          el.innerText = value;
-        }
+    function setText(el, value) {
+      if (!el) return;
+      el.textContent = value;
+    }
+
+    function formatTime(totalSeconds) {
+      var s = Math.max(0, totalSeconds);
+      var mins = Math.floor(s / 60);
+      var secs = s % 60;
+      return mins + ":" + (secs < 10 ? "0" : "") + secs;
+    }
+
+    function updatePrevButton() {
+      if (!prevBtn) return;
+      prevBtn.className = canPrev ? "btn" : "btn btn-disabled";
+    }
+
+    function updateTimerDisplay(secsLeft) {
+      var clamped = Math.max(0, secsLeft);
+      var pct = displaySeconds > 0 ? (clamped / displaySeconds) * 100 : 0;
+      pct = Math.max(0, Math.min(100, pct));
+      setText(timerEl, formatTime(clamped));
+      if (progressFillEl) {
+        progressFillEl.style.width = pct.toFixed(2) + "%";
       }
+    }
 
-      function formatTime(totalSeconds) {
-        var s = totalSeconds < 0 ? 0 : totalSeconds;
-        var mins = Math.floor(s / 60);
-        var secs = s % 60;
-        return mins + ":" + (secs < 10 ? "0" : "") + secs;
-      }
+    function setOptionalText(el, value) {
+      if (!el) return;
+      var text = value || "";
+      setText(el, text);
+      el.style.display = text ? "" : "none";
+    }
 
-      function updatePrevButton() {
-        prevBtn.className = canPrev ? "btn" : "btn btn-disabled";
-      }
+    function applyState(data) {
+      setText(jpEl, data.jp);
+      setText(kanaEl, data.kana);
+      setOptionalText(romajiEl, data.romaji);
+      setText(ptEl, data.pt);
+      setOptionalText(noteEl, data.note);
+      canPrev = !!data.can_prev;
+      updatePrevButton();
+      displaySeconds = data.display_seconds || displaySeconds;
+      remainingSeconds = data.remaining_seconds || displaySeconds;
+      targetTime = Date.now() + (remainingSeconds * 1000);
+      currentVersion = data.version;
+      isPaused = false;
+      pausedRemaining = remainingSeconds;
+      if (pauseBtn) pauseBtn.textContent = "Pause";
+      updateTimerDisplay(remainingSeconds);
+    }
 
-      function updateTimerDisplay(secsLeft) {
-        var clamped = secsLeft < 0 ? 0 : secsLeft;
-        var pct = displaySeconds > 0 ? (clamped / displaySeconds) * 100 : 0;
-        if (pct < 0) {
-          pct = 0;
-        } else if (pct > 100) {
-          pct = 100;
-        }
-        setText(timerEl, formatTime(clamped));
-        if (progressFillEl) {
-          progressFillEl.style.width = pct.toFixed(2) + "%";
-        }
-      }
-
-      function setOptionalText(el, value) {
-        if (!el) {
-          return;
-        }
-        var text = value || "";
-        setText(el, text);
-        el.style.display = text ? "" : "none";
-      }
-
-      function applyState(data) {
-        setText(jpEl, data.jp);
-        setText(kanaEl, data.kana);
-        setOptionalText(romajiEl, data.romaji);
-        setText(ptEl, data.pt);
-        setOptionalText(noteEl, data.note);
-        canPrev = !!data.can_prev;
-        updatePrevButton();
-        displaySeconds = data.display_seconds || displaySeconds;
-        remainingSeconds = data.remaining_seconds || displaySeconds;
-        targetTime = new Date().getTime() + (remainingSeconds * 1000);
-        currentVersion = data.version;
-        isPaused = false;
-        pausedRemaining = remainingSeconds;
-        if (pauseBtn) pauseBtn.textContent = "Pause";
-        updateTimerDisplay(remainingSeconds);
-      }
-
-      function requestState(apiUrl, fallbackUrl) {
-        if (busy) {
-          return;
-        }
-        var xhr;
-        try {
-          xhr = new XMLHttpRequest();
-        } catch (e) {
-          if (fallbackUrl) {
-            window.location.href = fallbackUrl;
-          }
-          return;
-        }
-
-        busy = true;
-        var sep = apiUrl.indexOf("?") === -1 ? "?" : "&";
-        xhr.open("GET", apiUrl + sep + "_=" + new Date().getTime(), true);
-        xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) {
+    function requestState(apiUrl, fallbackUrl) {
+      if (busy) return;
+      var xhr = new XMLHttpRequest();
+      busy = true;
+      var sep = apiUrl.indexOf("?") === -1 ? "?" : "&";
+      xhr.open("GET", apiUrl + sep + "_=" + Date.now(), true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        busy = false;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            applyState(JSON.parse(xhr.responseText));
             return;
-          }
-          busy = false;
-          if (xhr.status >= 200 && xhr.status < 300) {
+          } catch (err) {}
+        }
+        if (fallbackUrl) window.location.href = fallbackUrl;
+      };
+      xhr.send(null);
+    }
+
+    function tick() {
+      if (isPaused) return;
+
+      var secsLeft = Math.ceil((targetTime - Date.now()) / 1000);
+
+      if (secsLeft <= 0) {
+        updateTimerDisplay(0);
+        requestState("/api/current", "/next");
+        return;
+      }
+
+      updateTimerDisplay(secsLeft);
+
+      syncCounter++;
+      if (syncCounter >= 15 && !busy) {
+        syncCounter = 0;
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/api/current?_=" + Date.now(), true);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4 && xhr.status >= 200 && xhr.status < 300) {
             try {
               var data = JSON.parse(xhr.responseText);
-              applyState(data);
-              return;
-            } catch (err) {
-              // Fall through to full page navigation if JSON parse fails
-            }
-          }
-          if (fallbackUrl) {
-            window.location.href = fallbackUrl;
+              if (data.version !== currentVersion) {
+                applyState(data);
+              } else {
+                targetTime = Date.now() + (data.remaining_seconds * 1000);
+              }
+            } catch (err) {}
           }
         };
         xhr.send(null);
       }
+    }
 
-      function tick() {
-        if (isPaused) {
-          return; // timer congelado
-        }
-        var now = new Date().getTime();
-        var secsLeft = Math.ceil((targetTime - now) / 1000);
-
-        if (secsLeft <= 0) {
-          updateTimerDisplay(0);
-          requestState("/api/current", "/next");
-          return;
-        }
-
-        updateTimerDisplay(secsLeft);
-
-        // Periodically sync with server so multiple devices or edits stay updated
-        syncCounter += 1;
-        if (syncCounter >= 15) {
-          syncCounter = 0;
-          if (!busy) {
-            var xhr = new XMLHttpRequest();
-            xhr.open("GET", "/api/current?_=" + now, true);
-            xhr.onreadystatechange = function () {
-              if (xhr.readyState === 4 && xhr.status >= 200 && xhr.status < 300) {
-                try {
-                  var data = JSON.parse(xhr.responseText);
-                  if (data.version !== currentVersion) {
-                    applyState(data);
-                  } else {
-                    targetTime = new Date().getTime() + (data.remaining_seconds * 1000);
-                  }
-                } catch (err) {
-                  // Ignore background sync errors
-                }
-              }
-            };
-            xhr.send(null);
-          }
-        }
+    function togglePause() {
+      if (isPaused) {
+        isPaused = false;
+        targetTime = Date.now() + (pausedRemaining * 1000);
+        if (pauseBtn) pauseBtn.textContent = "Pause";
+      } else {
+        isPaused = true;
+        pausedRemaining = Math.max(0, Math.ceil((targetTime - Date.now()) / 1000));
+        if (pauseBtn) pauseBtn.textContent = "Resume";
       }
+      updateTimerDisplay(pausedRemaining);
+    }
 
-      function togglePause(e) {
-            if (e) {
-              e.preventDefault();
-              e.stopPropagation();
-            }
-
-            if (isPaused) {
-              // Resume
-              isPaused = false;
-              targetTime = new Date().getTime() + (pausedRemaining * 1000);
-              pauseBtn.textContent = "Pause";
-            } else {
-              // Pause
-              isPaused = true;
-              var now = new Date().getTime();
-              pausedRemaining = Math.ceil((targetTime - now) / 1000);
-              if (pausedRemaining < 0) pausedRemaining = 0;
-              pauseBtn.textContent = "Resume";
-            }
-
-            updateTimerDisplay(pausedRemaining);
-            return false;
-          }
-
-      prevBtn.onclick = function () {
-        if (!canPrev) {
-          return false;
-        }
+    if (prevBtn) {
+      prevBtn.onclick = function (e) {
+        e.preventDefault();
+        if (!canPrev) return false;
         requestState("/api/prev", "/prev");
         return false;
       };
+    }
 
-      nextBtn.onclick = function () {
+    if (nextBtn) {
+      nextBtn.onclick = function (e) {
+        e.preventDefault();
         requestState("/api/next", "/next");
         return false;
       };
+    }
+
+    if (pauseBtn) {
       pauseBtn.onclick = togglePause;
-      updateTimerDisplay(remainingSeconds);
-      updatePrevButton();
-      window.setInterval(tick, 1000);
-    })();
+    }
+
+    updateTimerDisplay(remainingSeconds);
+    updatePrevButton();
+    setInterval(tick, 1000);
+  })();
   </script>
 </body>
 </html>
