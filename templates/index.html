@@ -219,12 +219,13 @@
       <div id="progress-fill" class="progress-fill" style="width: {{ (remaining_seconds / display_seconds * 100) | round(2) }}%;"></div>
     </div>
     <div class="timer-row">
-      <span class="timer-label">Next in</span>
+      <span class="timer-label">Próximo em</span>
       <span id="timer" class="timer">{{ '%d:%02d' % (remaining_seconds // 60, remaining_seconds % 60) }}</span>
     </div>
     <div>
-      <a id="btn-prev" href="/prev" class="btn{% if not can_prev %} btn-disabled{% endif %}">&larr; Previous</a>
-      <a id="btn-next" href="/next" class="btn">Next &rarr;</a>
+      <a id="btn-prev" href="/prev" class="btn{% if not can_prev %} btn-disabled{% endif %}">&larr; Anterior</a>
+      <a id="btn-pause" href="#" class="btn">Pausar</a>
+      <a id="btn-next" href="/next" class="btn">Próximo &rarr;</a>
     </div>
   </div>
 
@@ -247,6 +248,27 @@
       var currentVersion = {{ version }};
       var busy = false;
       var syncCounter = 0;
+
+      var pauseBtn = document.getElementById("btn-pause");
+      var isPaused = false;
+      var pausedRemaining = 0;
+      
+      function togglePause() {
+        if (isPaused) {
+          // Resume
+          isPaused = false;
+          targetTime = new Date().getTime() + (pausedRemaining * 1000);
+          pauseBtn.textContent = "Pause";
+        } else {
+          // Pause
+          isPaused = true;
+          var now = new Date().getTime();
+          pausedRemaining = Math.ceil((targetTime - now) / 1000);
+          if (pausedRemaining < 0) pausedRemaining = 0;
+          pauseBtn.textContent = "Resume";
+        }
+        updateTimerDisplay(pausedRemaining);
+        return false;
 
       function setText(el, value) {
         if (typeof el.textContent !== "undefined") {
@@ -303,6 +325,8 @@
         targetTime = new Date().getTime() + (remainingSeconds * 1000);
         currentVersion = data.version;
         updateTimerDisplay(remainingSeconds);
+        isPaused = false;
+        if (pauseBtn) pauseBtn.textContent = "Pause";
       }
 
       function requestState(apiUrl, fallbackUrl) {
@@ -344,6 +368,9 @@
       }
 
       function tick() {
+        if (isPaused) {
+          return; // timer congelado
+        }
         var now = new Date().getTime();
         var secsLeft = Math.ceil((targetTime - now) / 1000);
 
@@ -393,7 +420,7 @@
         requestState("/api/next", "/next");
         return false;
       };
-
+      pauseBtn.onclick = togglePause;
       updateTimerDisplay(remainingSeconds);
       updatePrevButton();
       window.setInterval(tick, 1000);
