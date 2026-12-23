@@ -251,25 +251,9 @@
 
       var pauseBtn = document.getElementById("btn-pause");
       var isPaused = false;
-      var pausedRemaining = 0;
+      var pausedRemaining = remainingSecond;
       
-      function togglePause() {
-        if (isPaused) {
-          // Resume
-          isPaused = false;
-          targetTime = new Date().getTime() + (pausedRemaining * 1000);
-          pauseBtn.textContent = "Pause";
-        } else {
-          // Pause
-          isPaused = true;
-          var now = new Date().getTime();
-          pausedRemaining = Math.ceil((targetTime - now) / 1000);
-          if (pausedRemaining < 0) pausedRemaining = 0;
-          pauseBtn.textContent = "Resume";
-        }
-        updateTimerDisplay(pausedRemaining);
-        return false;
-
+   
       function setText(el, value) {
         if (typeof el.textContent !== "undefined") {
           el.textContent = value;
@@ -324,9 +308,10 @@
         remainingSeconds = data.remaining_seconds || displaySeconds;
         targetTime = new Date().getTime() + (remainingSeconds * 1000);
         currentVersion = data.version;
-        updateTimerDisplay(remainingSeconds);
         isPaused = false;
+        pausedRemaining = remainingSeconds;
         if (pauseBtn) pauseBtn.textContent = "Pause";
+        updateTimerDisplay(remainingSeconds);
       }
 
       function requestState(apiUrl, fallbackUrl) {
@@ -407,6 +392,30 @@
           }
         }
       }
+
+      function togglePause(e) {
+            if (e) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+
+            if (isPaused) {
+              // Resume
+              isPaused = false;
+              targetTime = new Date().getTime() + (pausedRemaining * 1000);
+              pauseBtn.textContent = "Pause";
+            } else {
+              // Pause
+              isPaused = true;
+              var now = new Date().getTime();
+              pausedRemaining = Math.ceil((targetTime - now) / 1000);
+              if (pausedRemaining < 0) pausedRemaining = 0;
+              pauseBtn.textContent = "Resume";
+            }
+
+            updateTimerDisplay(pausedRemaining);
+            return false;
+          }
 
       prevBtn.onclick = function () {
         if (!canPrev) {
